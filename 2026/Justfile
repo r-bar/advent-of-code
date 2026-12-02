@@ -46,7 +46,7 @@ tmpdir:
 [private]
 download-prompt num: tmpdir
   @ curl {{BASE_URL}}/day/{{num}} -sL --fail \
-    -H "Cookie: {{COOKIE}}" \
+    -H "Cookie: session={{COOKIE}}" \
     > tmp/day{{num}}.html \
   || rm -f tmp/day{{num}}.html
 
@@ -83,10 +83,10 @@ readme-clear-problem num=TODAY:
 
 # download and save the input for the given day in input.txt
 download-input num=TODAY:
-  @ curl {{BASE_URL}}/day/{{num}}/input -sL --fail \
-    -H "Cookie: {{COOKIE}}" \
+  curl {{BASE_URL}}/day/{{num}}/input -sL --fail \
+    -H "Cookie: session={{COOKIE}}" \
     > "$(just day-dir {{num}})/input.txt" \
-  || rm -f "$(just day-dir {{num}})/input.txt"
+# || rm -f "$(just day-dir {{num}})/input.txt"
 
 
 [private]
@@ -107,7 +107,7 @@ answer part answer day=TODAY:
   @ curl -sL --fail-with-body \
     -X POST \
     -H "Content-Type: application/x-www-form-urlencoded" \
-    -H "Cookie: {{COOKIE}}" \
+    -H "Cookie: session={{COOKIE}}" \
     -d "answer={{answer}}&level={{part}}" \
     {{BASE_URL}}/day/{{day}}/answer \
   | pandoc -f html -t plain
