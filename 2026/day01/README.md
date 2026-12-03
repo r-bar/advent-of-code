@@ -1,97 +1,83 @@
-# Challenge: Secret Entrance
+# Challenge: Dusty Shed
 
 ## Part One
 
-The Elves have good news and bad news.
+"So, you know how we've been having such bad weather?" The Elf's hat is
+almost blown off her head as she leads you further into the outskirts of
+the North Pole complex. "The planes haven't been able to fly for a
+while, which means we're getting quite low on supplies. If we don't get
+new parts soon, we won't have time to make all the *presents for
+Christmas* !"
 
-The good news is that they've discovered
-<a href="https://en.wikipedia.org/wiki/Project_management"
-target="_blank">project management</a> ! This has given them the tools
-they need to prevent their usual Christmas emergency. For example, they
-now know that the North Pole decorations need to be finished soon so
-that other critical tasks can start on time.
+She leads you around a corner and toward a building you've never been
+inside. "Of course, we haven't always used planes." You almost trip over
+a long piece of metal as she slowly pushes open a rusty door on the side
+of the building. It takes your vision a few moments to adjust to the
+darkness; at first, all you can make out is dust and cobwebs.
 
-The bad news is that they've realized they have a *different* emergency:
-according to their resource planning, none of them have any time left to
-decorate the North Pole!
+"That brings us to our backup plan." You finally manage to resolve the
+large machine in the middle of the room: it's a giant Christmas train!
+Elves are hurriedly cleaning, organizing, loading, and otherwise
+preparing the train for immediate departure.
 
-To save Christmas, the Elves need *you* to *finish decorating the North
-Pole by December 12th* .
+The Elf carefully leads you through the chaos. "There's an old rail
+network that reaches enough of the important facilities near here to get
+us what we need, if you're quick." Clearly, the Elves have already
+decided that *you* will be going on this mission.
+
+To save Christmas, the Elves need *you* to *return with the supplies
+they need by December 12th* .
 
 Collect stars by solving puzzles. Two puzzles will be made available on
 each day; the second puzzle is unlocked when you complete the first.
 Each puzzle grants *one star* . Good luck!
 
-You arrive at the secret entrance to the North Pole base ready to start
-decorating. Unfortunately, the *password* seems to have been changed, so
-you can't get in. A document taped to the wall helpfully explains:
+There are *only six more types of things* that the Elves need to find
+and load on the train before it can depart. All of the crates, tanks,
+boxes, and bins are labeled with the ID number of the type of thing they
+contain; the Elves have even found *a list of each container's ID
+number* (your puzzle input) for you to reference.
 
-"Due to new security protocols, the password is locked in the safe
-below. Please see the attached document for the new combination."
+Unfortunately, although there was clearly a careful inventory management
+system at work here once, those records seem to have been lost, and so
+nobody remembers what each ID actually means.
 
-The safe has a dial with only an arrow on it; around the dial are the
-numbers ` 0 ` through ` 99 ` in order. As you turn the dial, it makes a
-small *click* noise as it reaches each number.
+You approach a group of Elves searching for the *contraptions, gizmos,
+and apparatuses* . They have had no luck searching through the hundreds
+of crates, but one of the Elves seems to recall that they used to have
+*a lot* of apparatuses and gizmos *and* contraptions.
 
-The attached document (your puzzle input) contains a sequence of
-*rotations* , one per line, which tell you how to open the safe. A
-rotation starts with an ` L ` or ` R ` which indicates whether the
-rotation should be to the *left* (toward lower numbers) or to the
-*right* (toward higher numbers). Then, the rotation has a *distance*
-value which indicates how many clicks the dial should be rotated in that
-direction.
+Maybe there's a faster way to find what they're looking for: identify
+the *three most common* IDs in the list. For example:
 
-So, if the dial were pointing at ` 11 ` , a rotation of ` R8 ` would
-cause the dial to point at ` 19 ` . After that, a rotation of ` L19 `
-would cause it to point at ` 0 ` .
+    57
+    57
+    55
+    57
+    76
+    78
+    57
+    45
+    43
+    78
+    43
+    76
+    43
+    78
+    57
+    45
+    57
+    76
+    43
+    43
+    76
 
-Because the dial is a circle, turning the dial *left from ` 0 `* one
-click makes it point at ` 99 ` . Similarly, turning the dial *right from
-` 99 `* one click makes it point at ` 0 ` .
+In this list, the three most common IDs are ` `*`76`*` ` , ` `*`57`*` `
+, and ` `*`43`*` ` . Surely, these are the IDs for the gizmos,
+contraptions, and apparatuses! (Multiplying these IDs together gives
+` `*`186276`*` ` .)
 
-So, if the dial were pointing at ` 5 ` , a rotation of ` L10 ` would
-cause it to point at ` 95 ` . After that, a rotation of ` R5 ` could
-cause it to point at ` 0 ` .
-
-The dial starts by pointing at ` 50 ` .
-
-You could follow the instructions, but your recent required official
-North Pole secret entrance security training seminar taught you that the
-safe is actually a decoy. The actual password is *the number of times
-the dial is left pointing at ` 0 ` after any rotation in the sequence* .
-
-For example, suppose the attached document contained the following
-rotations:
-
-    L68
-    L30
-    R48
-    L5
-    R60
-    L55
-    L1
-    L99
-    R14
-    L82
-
-Following these rotations would cause the dial to move as follows:
-
-- The dial starts by pointing at ` 50 ` .
-- The dial is rotated ` L68 ` to point at ` 82 ` .
-- The dial is rotated ` L30 ` to point at ` 52 ` .
-- The dial is rotated ` R48 ` to point at ` `*`0`*` ` .
-- The dial is rotated ` L5 ` to point at ` 95 ` .
-- The dial is rotated ` R60 ` to point at ` 55 ` .
-- The dial is rotated ` L55 ` to point at ` `*`0`*` ` .
-- The dial is rotated ` L1 ` to point at ` 99 ` .
-- The dial is rotated ` L99 ` to point at ` `*`0`*` ` .
-- The dial is rotated ` R14 ` to point at ` 14 ` .
-- The dial is rotated ` L82 ` to point at ` 32 ` .
-
-Because the dial points at ` 0 ` a total of three times during this
-process, the password in this example is ` `*`3`*` ` .
-
-Analyze the rotations in your attached document. *What's the actual
-password to open the door?*
+Analyze your list of IDs. *What do you get if you multiply together the
+three IDs which appear most often?*
 
 

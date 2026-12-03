@@ -7,6 +7,25 @@ import pf.OsStr
 import pf.Path
 import pf.Env
 
+Counter(a) := {
+    data : Dict(U32, U32)
+}.{
+    new = || Counter.{ data: Dict.empty() }
+
+    add : Counter, U32 -> Counter
+    add = |counter, item| {
+        new_data = counter.data.update(item, |value| {
+            match value {
+                Ok(count) => Ok(count + 1)
+                Err(Missing) => Ok(1)
+            }
+        })
+        Counter.{ data: new_data }
+    }
+}
+
+Input : U32
+
 main! = |args| {
     program_name = Env.program_name!()?.to_str_try()?
     input_file =
@@ -18,27 +37,41 @@ main! = |args| {
                 return Ok({})
             }
         }
-    parsed = parse_input!(input_file)
-    Stdout.line!(Str.inspect(parsed))
+    parsed = parse_input!(input_file)?
+    var $counter = Counter.new()
+    for num in parsed {
+        $counter = $counter.add(num)
+    }
+    most_common = $counter.data
+        .to_list()
+        .sort_by_reversed(|(_num, count)| count)
+        .take_first(3)
+    Stdout.line!(Str.inspect(most_common))?
+
+    answer =
+        most_common
+        .map(|(num, _count)| num)
+        .fold(1, |accum, item| accum * item)
+    Stdout.line!(Str.inspect(answer))?
+    Ok({})
 }
 
 
-parse_line : Str -> List(Str)
+parse_line : Str -> Try(Input, _)
 parse_line = |line|
-    Str.split_on(line, " ")
+    U32.from_str(line)
 
-
-help_parse_input! : List(a), File.Reader, (Str -> a)  => Try(List(a), _)
+help_parse_input! : List(Input), File.Reader, (Str -> Try(Input, _)) => Try(List(Input), _)
 help_parse_input! = |lines, reader, line_parser|
     match reader.read_line!() {
         Err(EndOfInput) => Ok(lines)
         Err(err) => Err(err)
         Ok(line) =>
-            line_parser(line)
+            line_parser(line)?
             |> lines.append()
             |> help_parse_input!(reader, line_parser)
     }
 
-parse_input! : Path => Try(List(List(Str)), _)
+parse_input! : Path => Try(List(Input), _)
 parse_input! = |path|
     help_parse_input!([], File.open_reader!(path)?, parse_line)
