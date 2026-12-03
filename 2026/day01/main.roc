@@ -42,18 +42,34 @@ main! = |args| {
     for num in parsed {
         $counter = $counter.add(num)
     }
-    most_common = $counter.data
-        .to_list()
-        .sort_by_reversed(|(_num, count)| count)
-        .take_first(3)
-    Stdout.line!(Str.inspect(most_common))?
+    Stdout.line!(Str.inspect($counter))?
+    Stdout.line!("Part 1: ${part1($counter).to_str()}")?
+    Stdout.line!("Part 2: ${part2($counter).to_str()}")?
+    Ok({})
+}
 
-    answer =
-        most_common
+part1 : Counter -> U32
+part1 = |counter| {
+    most_common = counter.data
+        .to_list()
+        .sort_by(|(_num, count)| count)
+        .take_last(3)
+
+    most_common
         .map(|(num, _count)| num)
         .fold(1, |accum, item| accum * item)
-    Stdout.line!(Str.inspect(answer))?
-    Ok({})
+}
+
+part2 : Counter -> U32
+part2 = |counter| {
+    least_common = counter.data
+        .to_list()
+        .sort_by(|(_num, count)| count)
+        .take_first(3)
+
+    least_common
+        .map(|(num, _count)| num)
+        .fold(1, |accum, item| accum * item)
 }
 
 
